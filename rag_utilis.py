@@ -17,7 +17,7 @@ def retrieve_solution(disease_name):
     return results[0].page_content
 """  
 
-def retrieve_solution(disease_name):
+def retrieve_solution(disease_name): 
 
     results = vector_store.similarity_search(disease_name, k=1)
     if len(results)==0:

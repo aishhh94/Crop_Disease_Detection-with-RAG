@@ -1,29 +1,3 @@
-"""
-CropCare AI — Farmer-Friendly Crop Disease Detection Website
-==============================================================
-
-A single-file Streamlit application that gives farmers a warm, jargon-free
-way to check Corn and Grape crops for disease: a friendly landing section,
-two crop-model cards, an inline upload-and-diagnose flow, and a simple
-"How it works" strip.
-
-Run with:
-    streamlit run crop_disease_app.py
-
-Dependencies: streamlit, numpy, pandas, Pillow. No external network calls
-are required at runtime — every illustration is a self-contained SVG, so
-the site renders identically with or without internet access.
-
-Implementation note (read this before editing layout):
-    Every visual "card" on this page uses `st.container(border=True)`,
-    a real Streamlit component that truly nests its contents. Do NOT
-    replace these with manually written `<div>...</div>` wrapper tags —
-    Streamlit renders each widget/markdown call as its own sibling
-    element, so hand-written opening/closing div tags never actually
-    contain what's between them. Real containers are the only way to
-    make an upload widget, a preview image, and result text visually
-    live inside one bordered card.
-"""
 
 from __future__ import annotations
 
@@ -37,7 +11,7 @@ from typing import Optional
 import streamlit as st
 from PIL import Image
 
-#from dup_app import _build_corn_diseases, _build_grape_diseases
+
 from utilis import predict_corn
 from utilis import predict_grape
 from rag_utilis import retrieve_solution
@@ -306,7 +280,7 @@ def inject_global_css() -> None:
             0%, 100% {{ transform: rotate(0deg); }}
             25% {{ transform: rotate(-18deg); }}
             50% {{ transform: rotate(0deg); }}
-            75% {{ transform: rotate(-10deg); }}
+            75% {{ transform: rotate(-10deg); }} 
         }}
         .heart-bubble {{ animation: pulse 1.8s ease-in-out infinite; transform-origin: center; }}
         @keyframes pulse {{
